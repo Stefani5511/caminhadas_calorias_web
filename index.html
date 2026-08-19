@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caminhadas x Calorias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+
+  <section id="splash" class="screen">
+    <div class="splash-content">
+      <img src="assets/icone.webp" alt="Ícone Caminhadas x Calorias" class="logo">
+
+      <label class="switch-row">
+        <span>Tema escuro</span>
+        <label class="switch">
+          <input type="checkbox" id="themeSwitch">
+          <span class="slider"></span>
+        </label>
+      </label>
+
+      <button id="enterBtn" class="btn">Entrar</button>
+    </div>
+  </section>
+
+  <section id="home" class="hidden">
+    <header class="appbar">
+      <h1>Caminhadas</h1>
+      <button id="addBtn" class="add-btn">+</button>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <div class="card-left">
+          <span class="fire">🔥</span>
+          <strong>Calorias estimadas</strong>
+        </div>
+
+        <span id="totalCalorias">0.0 kcal</span>
+      </div>
+
+      <div id="emptyState" class="empty">
+        <div class="walk">🚶</div>
+        <h2>Nenhuma caminhada cadastrada</h2>
+        <p>Toque no + para adicionar uma caminhada.</p>
+      </div>
+
+      <div id="lista"></div>
+    </main>
+  </section>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalTitulo">Nova caminhada</h2>
+
+      <input type="date" id="data">
+      <input type="text" id="partida" placeholder="Partida">
+      <input type="text" id="chegada" placeholder="Chegada">
+      <input type="number" id="distancia" step="0.01" placeholder="Distância em km">
+      <input type="number" id="peso" step="0.1" placeholder="Peso atual em kg">
+
+      <div class="modal-actions">
+        <button id="cancelar" class="btn-outline">Cancelar</button>
+        <button id="salvar" class="btn">Cadastrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Excluir caminhada</h2>
+
+      <p>Confirma a exclusão desta caminhada?</p>
+
+      <div class="modal-actions">
+        <button id="naoExcluir" class="btn-outline">Cancelar</button>
+        <button id="simExcluir" class="btn">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
